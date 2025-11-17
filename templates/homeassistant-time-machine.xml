@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>HomeAssistantTimeMachine</Name>
+  <Repository>ghcr.io/teejs/homeassistant-time-machine:latest</Repository>
+  <Registry>https://ghcr.io/teejs/homeassistant-time-machine</Registry>
+  <Network>bridge</Network>
+  <Shell>/bin/bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/saihgupr/HomeAssistantTimeMachine/issues</Support>
+  <Project>https://github.com/saihgupr/HomeAssistantTimeMachine</Project>
+  <Overview>Home Assistant Time Machine makes versioned backups of your Home Assistant YAML configuration and provides a web UI to browse, diff, and restore changes over time.</Overview>
+  <Category>HomeAutomation:Tools:</Category>
+  <WebUI>http://[IP]:[PORT:5400]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/saihgupr/HomeAssistantTimeMachine/main/images/icon.png</Icon>
+  <TemplateURL></TemplateURL>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset></CPUset>
+
+  <!-- Port config -->
+  <Config Name="WebUI" Target="54000" Default="5400" Mode="tcp" Description="Port for the Home Assistant Time Machine web interface." Type="Port" Display="always" Required="true" Mask="false"></Config>
+
+  <!-- Path configs -->
+  <Config Name="Home Assistant config" Target="/config" Default="/mnt/user/appdata/home-assistant" Mode="rw" Description="Home Assistant configuration directory (the same path your Home Assistant container maps to /config)." Type="Path" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Backups" Target="/media" Default="/mnt/user/appdata/home-assistant-timemachine/backups" Mode="rw" Description="Backup folder where Time Machine stores YAML snapshots (inside the container this is /media, typically using /media/timemachine as the backup root in settings)." Type="Path" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/home-assistant-timemachine/data" Mode="rw" Description="Application data directory for Time Machine (settings, credentials, and schedules)." Type="Path" Display="always" Required="true" Mask="false"></Config>
+</Container>
